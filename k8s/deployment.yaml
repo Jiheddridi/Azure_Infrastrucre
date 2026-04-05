@@ -1,0 +1,28 @@
+apiVersion: apps/v1   # version de l'API Kubernetes pour les Deployments
+kind: Deployment      # type de ressource : Deployment (gère les pods et mises à jour)
+metadata:
+  name: flask-app     # nom du Deployment (unique dans le cluster)
+  labels:
+    app: flask-app    # label pour identifier les pods créés par ce Deployment
+spec:
+  replicas: 2         # nombre de pods à exécuter en même temps
+  selector:
+    matchLabels:
+      app: flask-app  # le Deployment sélectionne les pods avec ce label
+  template:           # modèle pour créer chaque pod
+    metadata:
+      labels:
+        app: flask-app # label du pod créé, doit correspondre au selector
+    spec:
+      containers:      # liste des conteneurs dans le pod
+      - name: flask-app
+        image: acrmaster2026.azurecr.io/flask-app:latest # image Docker depuis ton ACR
+        ports:
+        - containerPort: 80   # port où ton application écoute dans le pod
+        resources:
+          requests:           # ressources minimum garanties
+            cpu: "100m"      # 0.1 vCPU minimum
+            memory: "64Mi"   # 64 MB RAM minimum
+          limits:             # ressources maximales autorisées
+            cpu: "250m"      # 0.25 vCPU max
+            memory: "128Mi"  # 128 MB RAM max

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: flask-app-service   # nom du Service
+
+spec:
+  type: LoadBalancer
+  loadBalancerIP: 20.74.64.156      # rend l'app accessible depuis l'extérieur
+
+  selector:
+    app: flask-app          # cherche les pods qui ont ce label
+
+  ports:
+  - protocol: TCP
+    port: 80                # port utilisé par le client (navigateur)
+    targetPort: 8000        # port utilisé DANS le conteneur Flask
